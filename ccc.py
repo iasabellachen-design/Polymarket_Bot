@@ -1399,6 +1399,21 @@ def main():
                         tg_msg += f"<pre>\n当前无持仓\n</pre>"
                 send_tg_msg(tg_msg)
                 last_top15_send_time = time.time()
+                # 体育大户每小时推送（60 标的、每事件 6 个）
+                try:
+                    from sports_detector import build_sports_whale_report
+                    sports_report = build_sports_whale_report(
+                        top_markets=60,
+                        markets_per_event=6,
+                        max_days=7,
+                        min_amount=100000,
+                        max_entries=15,
+                        max_bets_per_addr=5,
+                    )
+                    if sports_report:
+                        send_tg_msg(sports_report)
+                except Exception:
+                    pass
             flush_stale_buffers()
             for team, status in check_news_flash():
                 alert_msg = f"🚨 <b>[战地情报隔离]</b> 检测到关键球员动态！标的：{team}，状态：{status}。"

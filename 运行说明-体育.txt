@@ -1,0 +1,40 @@
+========================================
+  体育板块 · 总投注大户 — 可复制运行指令
+========================================
+
+【直接复制下面这一行到终端运行】
+cd D:\Polymarket_Bot; python sports_detector.py
+
+【或】双击运行，无需复制：运行体育.bat
+
+----------------------------------------
+可选（需要时复制下面某一行）：
+----------------------------------------
+
+前20个标的：
+cd D:\Polymarket_Bot; python sports_detector.py --top-markets 20
+
+只显示总投注≥10万美元：
+cd D:\Polymarket_Bot; python sports_detector.py --min-amount 100000
+
+排除已知监控名单：
+cd D:\Polymarket_Bot; python sports_detector.py --exclude-known
+
+组合（前20标的 + 门槛10万）：
+cd D:\Polymarket_Bot; python sports_detector.py --top-markets 20 --min-amount 100000
+
+默认（一周内、约 40 个标的、场次多样本大）：
+cd D:\Polymarket_Bot; python sports_detector.py
+
+仅 2 天内要进行的比赛（场次会少）：
+cd D:\Polymarket_Bot; python sports_detector.py --max-days 2
+
+包含远期（不限制结束日）：
+cd D:\Polymarket_Bot; python sports_detector.py --max-days 0
+
+更多场次（60 个标的、每事件 6 个）：
+cd D:\Polymarket_Bot; python sports_detector.py --top-markets 60 --markets-per-event 6
+
+========================================
+选地址逻辑：① 默认「未来 7 天内」结束的标的（场次多、样本大）② 默认前 40 个标的、每事件最多 5 个。单场下注≥10 万才显示。要更少场次用 --max-days 2；要更多用 --top-markets 60。
+========================================

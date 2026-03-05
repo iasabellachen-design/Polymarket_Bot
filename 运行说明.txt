@@ -1,0 +1,28 @@
+========================================
+  政治板块 · 总投注大户 — 可复制运行指令
+========================================
+
+【直接复制下面这一行到终端运行】
+cd D:\Polymarket_Bot; python frontrun_detector.py
+
+【或】双击运行，无需复制：运行检测.bat
+
+----------------------------------------
+可选（需要时复制下面某一行）：
+----------------------------------------
+
+前20个标的：
+cd D:\Polymarket_Bot; python frontrun_detector.py --top-markets 20
+
+只显示总投注≥10万美元：
+cd D:\Polymarket_Bot; python frontrun_detector.py --min-amount 100000
+
+排除已知监控名单（只看新地址）：
+cd D:\Polymarket_Bot; python frontrun_detector.py --exclude-known
+
+组合（前20标的 + 门槛10万 + 排除已知）：
+cd D:\Polymarket_Bot; python frontrun_detector.py --top-markets 20 --min-amount 100000 --exclude-known
+
+========================================
+输出含义：首行会标明「本次」统计范围与门槛，下方为达标地址、总投注额及各标的明细（已自动译成中文）。
+========================================
